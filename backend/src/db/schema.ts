@@ -20,7 +20,7 @@ export const products = pgTable("products", {
     userId: text("userId").notNull().
     references(()=>users.id, { onDelete:"cascade"}),
     createdAt: timestamp("created_at",{mode:"date"}).notNull().defaultNow(),
-    updatedAt: timestamp("update_at", {mode: "date"}).notNull().defaultNow(),
+    updatedAt: timestamp("update_at", {mode: "date"}).notNull().defaultNow().$onUpdate(() => new Date()),
 
 });
 
