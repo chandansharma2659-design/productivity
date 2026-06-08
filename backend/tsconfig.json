@@ -1,6 +1,7 @@
 {
+  "include": ["src/**/*", "drizzle.config.ts"],
   "compilerOptions": {
-    "rootDir": "./src",
+    "rootDir": ".",
     "outDir": "./dist",
     "module": "nodenext",
     "moduleResolution": "nodenext",

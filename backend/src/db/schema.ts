@@ -52,4 +52,15 @@ export const commentsRelations = relations(comments, ({ one}) => ({
     product: one(products, {fields: [comments.productId], references: [products.id]}),
 }));
 
+export type User = typeof users.$inferSelect;
+export type NewUser = typeof users.$inferInsert;
+
+export type comment = typeof comments.$inferSelect;
+export type NewComment = typeof comments.$inferInsert;
+
+export type Product = typeof products.$inferSelect;
+export type NewProduct = typeof products.$inferInsert;
+
+
+
 
