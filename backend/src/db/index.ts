@@ -1,4 +1,4 @@
-import { drizzle } from "drizzle-orm/singlestore";
+import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { ENV } from "../config/env";
 import * as schema from "./schema";
