@@ -3,6 +3,10 @@ import cors from "cors";
 import { ENV } from "./config/env";
 import { clerkMiddleware } from '@clerk/express'
 
+import userRouter from "./routes/userRoutes";
+import productRouter from "./routes/productRouter";
+import commentRouter from "./routes/commentRouter";
+
 const app = express();
 
 app.use(cors({origin: ENV.FRONTEND_URL}));
@@ -20,6 +24,10 @@ app.get("/", (req, res) => {
     }
   });
 });
+
+app.use("/api/user", userRouter);
+app.use("/api/product", productRouter);
+app.use("/api/comment", commentRouter);
 
 app.listen(ENV.PORT, () => {
   console.log("server is running at PORT :", ENV.PORT);
