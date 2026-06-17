@@ -54,4 +54,4 @@ export const deleteComment = async (req: Request, res: Response) => {
         console.error("Error deletion comment:", error)
         res.status(500).json({error: "failed to delete"});
     }
-}
+};
