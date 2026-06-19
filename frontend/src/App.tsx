@@ -1,15 +1,20 @@
-import { SignInButton, SignOutButton, SignIn } from "@clerk/react"
+import { SignInButton, SignOutButton, SignIn, useAuth } from "@clerk/react"
 import { Route, Routes } from "react-router"
 
 import Navbar from "./components/Navbar"
 import  HomePage  from "./pages/HomePage"
 import  ProductPage  from "./pages/ProductPage"
-import ProfilePage from "./pages/profilePage"
+import ProfilePage from "./pages/ProfilePage"
 import  CreatePage  from "./pages/CreatePage"
 import  EditProductPage  from "./pages/EditProductPage"
+import useUserSync from "./hooks/useUserSync"
 
 function App() {
-  return (
+  const { isLoaded, isSignedIn} = useAuth();
+  useUserSync();
+  console.log({isSignedIn});
+  if (!isLoaded) return null;
+   return (
     <div className="min-h-screen bg-base-100">
       <Navbar />
       <main className="max-w-5xl mx-auto px-4 py-8">

@@ -36,11 +36,24 @@ export const comments = pgTable("comments",{
 
 });
 
+export const loginHistory = pgTable("login_history", {
+    id: uuid("id").defaultRandom().primaryKey(),
+    userId: text("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+    loginAt: timestamp("login_at", { mode: "date" }).notNull().defaultNow(),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+});
+
 export const usersRelations = relations(users, ({ many}) => ({
     products: many(products),
     comments: many(comments),
-
+    loginHistory: many(loginHistory),
 }));
+
+export const loginHistoryRelations = relations(loginHistory, ({ one }) => ({
+    user: one(users, { fields: [loginHistory.userId], references: [users.id] }),
+}));
+
 
 export const productsRelations = relations(products, ({ one, many}) => ({
     user: one(users, {fields: [products.userId], references: [users.id]}),
@@ -60,6 +73,9 @@ export type NewComment = typeof comments.$inferInsert;
 
 export type Product = typeof products.$inferSelect;
 export type NewProduct = typeof products.$inferInsert;
+
+export type LoginHistory = typeof loginHistory.$inferSelect;
+export type NewLoginHistory = typeof loginHistory.$inferInsert;
 
 
 

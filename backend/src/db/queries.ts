@@ -1,8 +1,6 @@
 import { db } from "./index";
 import { desc, eq } from "drizzle-orm";
-import { users, products, comments, type NewUser, type NewComment, type NewProduct } from "./schema";
-import { date } from "drizzle-orm/mysql-core";
-import { drizzle } from "drizzle-orm/prisma/sqlite/driver";
+import { users, products, comments, loginHistory, type NewUser, type NewComment, type NewProduct, type NewLoginHistory } from "./schema";
 
 export const createUser = async (data: NewUser) => {
     const [user] = await db.insert(users).values(data).returning();
@@ -32,7 +30,19 @@ export const upsertUser = async (data: NewUser) => {
         set: data,
     })
     .returning();
-    return user;    
+    return user;
+};
+
+export const recordLoginHistory = async (data: NewLoginHistory) => {
+    const [entry] = await db.insert(loginHistory).values(data).returning();
+    return entry;
+};
+
+export const getLoginHistoryByUserId = async (userId: string) => {
+    return db.query.loginHistory.findMany({
+        where: eq(loginHistory.userId, userId),
+        orderBy: (loginHistory, { desc }) => [desc(loginHistory.loginAt)],
+    });
 };
 
 
