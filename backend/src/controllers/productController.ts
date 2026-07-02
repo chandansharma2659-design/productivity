@@ -6,14 +6,10 @@ import { AwsDataApiSession } from "drizzle-orm/aws-data-api/pg";
 import { error } from "node:console";
 
 export const getAllProducts = async (req: Request, res: Response) => {
-
     try {
-        const { userId } = getAuth(req);
-        if (!userId) {
-            return res.status(401).json({ Error: "Unauthorized" });
-        }
+        getAuth(req);
 
-        const products = await queries.getAllProducts({ userId });
+        const products = await queries.getAllProducts();
         res.status(200).json(products);
     } catch (error) {
         console.error("Error getting products", error);

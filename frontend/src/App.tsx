@@ -1,5 +1,5 @@
-import { SignInButton, SignOutButton, SignIn, useAuth } from "@clerk/react"
-import { Route, Routes } from "react-router"
+import { useAuth } from "@clerk/react"
+import { Navigate, Route, Routes } from "react-router"
 
 import Navbar from "./components/Navbar"
 import  HomePage  from "./pages/HomePage"
@@ -21,8 +21,8 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/product/:id" element={<ProductPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/create" element={<CreatePage />} />
+          <Route path="/profile" element={isSignedIn ? <ProfilePage /> : <Navigate to="/login" /> } />
+          <Route path="/create" element={isSignedIn ? <CreatePage />: <Navigate to= {"/"} /> }  />
           <Route path="/edit/:id" element={<EditProductPage />} />
         </Routes>
       </main>

@@ -9,6 +9,9 @@ if (!ENV.DB_URL){
 
 const pool = new Pool({
     connectionString: ENV.DB_URL,
+    ssl: {
+        rejectUnauthorized: false,
+    },
 });
 
 pool.on("connect", () => {

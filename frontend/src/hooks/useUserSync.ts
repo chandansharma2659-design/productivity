@@ -15,7 +15,7 @@ function useUserSync() {
 
             synUserMutation({
                 email,
-                name: user.fullName || user.firstName,
+                name: user.fullName || user.firstName || "User",
                 imageUrl: user.imageUrl,
             });
         }

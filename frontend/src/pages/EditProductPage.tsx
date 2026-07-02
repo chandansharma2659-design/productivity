@@ -1,7 +1,7 @@
 
 function EditProductPage() {
   return (
-    <div>EditProductPage</div>
+    <div></div>
   )
 }
 

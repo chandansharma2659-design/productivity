@@ -1,8 +1,8 @@
 
-function profilePage() {
+function ProfilePage() {
   return (
-    <div>profilePage</div>
+    <div></div>
   )
 }
 
-export default profilePage
+export default ProfilePage

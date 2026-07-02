@@ -54,12 +54,12 @@ export const createProduct = async (data: NewProduct) => {
     return product;
 };
 
-export const getAllProducts = async (data: Partial<NewProduct>) => {
+export const getAllProducts = async (_data?: Partial<NewProduct>) => {
     return db.query.products.findMany({
         with: {user: true},
         orderBy: (products, {desc}) => [desc(products.createdAt)],
     });
-};  
+};
 
 export const getProductById = async (id: string) => {
     return db.query.products.findFirst({

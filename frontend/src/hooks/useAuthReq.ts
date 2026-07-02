@@ -1,9 +1,8 @@
 import { useEffect } from "react";
-import { ClerkLoaded, useAuth } from "@clerk/react";
+import { useAuth } from "@clerk/react";
 import type { AxiosRequestHeaders } from "axios";
 import api from "../lib/axios";
 
-import React from 'react'
 
 function useAuthReq() {
   const {isSignedIn, getToken, isLoaded } =  useAuth();
@@ -31,4 +30,4 @@ function useAuthReq() {
   return { isSignedIn, ClerkLoaded: isLoaded };
 }
 
-export default useAuthReq
+export default useAuthReq;

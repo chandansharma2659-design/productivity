@@ -1,6 +1,6 @@
 import { Link } from "react-router"
 import { SignInButton, SignUpButton, UserButton, useAuth } from "@clerk/react"
-import { PlusIcon, UserIcon, ShoppingBagIcon } from "lucide-react"
+import { PlusIcon, ShoppingBagIcon } from "lucide-react"
 import ThemeSelector from "./ThemeSelector";
 
 
